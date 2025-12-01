@@ -1,40 +1,24 @@
-import psycopg2
+# crm.py
 
-db = 'sql_python_lab'
-connection = psycopg2.connect(
-  database = db
-)
-print(f'connected to {db}.')
+import users
+import database
 
-cursor = connection.cursor()
+def main():
+  print("No users yet:")
+  print(users.getAll())
 
-def getAll():
-  cursor.execute(
-    "SELECT * FROM users"
-  )
-  print(cursor.fetchall())
+  users.insert('Justin', 'Clark', 'justin@gmail.com', 44)
+  print("Inserted 1 user:\n", users.getAll())
 
-print("No users yet:")
-getAll()
+  newUser = users.getUser()
 
-cursor.execute(
-  "INSERT INTO users (first_name, last_name, email, age) " \
-  "VALUES (%s, %s, %s, %s)", 
-  ['Justin', 'Clark', 'justin@gmail.com', 44]
-)
-connection.commit()
-print("Inserted 1 user:")
-getAll()
+  users.update(newUser, 45)
+  print("Updated 1 user:\n", users.getAll())
 
-cursor.execute("UPDATE users SET age=%s WHERE id = %s", [45, 1001])
-connection.commit()
-print("Updated 1 user:")
-getAll()
+  users.delete(newUser)
+  print("Deleted 1 user:\n", users.getAll())
 
-cursor.execute("DELETE FROM users WHERE id = %s", [1001])
-connection.commit()
-print("Deleted 1 user:")
-getAll()
+  database.close()
 
-print(f'closing connection to {db}.')
-connection.close()
+if __name__ == "__main__":
+    main()
