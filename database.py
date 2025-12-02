@@ -18,7 +18,7 @@ def connect():
     if connection is None:
         connection = psycopg2.connect(database=db)
         cursor = connection.cursor()
-        print(f'connected to {db}.')
+        # print(f'connected to {db}.')
     return connection, cursor
 
 def close():
@@ -26,6 +26,6 @@ def close():
     # Checks if a connection exists. This is a "truthy" check - None is 
     # falsy, so this only runs if we actually have a connection to close.
     if connection:
-        print(f'closing connection to {db}.')
+        # print(f'closing connection to {db}.')
         connection.close()
         connection = None
