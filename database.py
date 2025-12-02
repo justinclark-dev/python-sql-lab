@@ -1,4 +1,6 @@
-# database.py
+# This page was created with Claude.
+# I needed help to separate the connection 
+# logic from my sql queries.
 
 import psycopg2
 
