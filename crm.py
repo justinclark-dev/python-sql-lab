@@ -3,7 +3,7 @@ import textwrap
 import employees
 import database
 
-def mainMenu():
+def main_menu():
   print(textwrap.dedent("""\
     Main Menu Options:
     
@@ -12,7 +12,7 @@ def mainMenu():
     \t3. Quit Program
   """))
 
-def employeeMenu():
+def employee_sub_menu():
   print(textwrap.dedent("""\
     Employee Menu Options:
     
@@ -20,6 +20,17 @@ def employeeMenu():
     \t2. Add New Employee
     \t3. Update Employee
     \t4. Delete Employee
+    \t5. Return to Main Menu
+  """))
+
+def company_sub_menu():
+  print(textwrap.dedent("""\
+    Company Menu Options:
+    
+    \t1. List All Companies
+    \t2. Add New Company
+    \t3. Update Company
+    \t4. Delete Company
     \t5. Return to Main Menu
   """))
 
@@ -32,13 +43,13 @@ def main():
   running = True
   while running:
 
-    mainMenu()
+    main_menu()
 
     mainOption = input("Chose an option: ")
     match mainOption:
+      
       case '1':
-        
-        employeeMenu()
+        employee_sub_menu()
         employeeOption = input("Choose a sub option: ")
         match employeeOption:
           case '1':
@@ -53,11 +64,28 @@ def main():
             print("Returning to Main Menu...")
           case _:
             print("Choose a valid option!")
+
       case '2':
-        print("Company Section Options")
+        company_sub_menu()
+        companyOption = input("Choose a sub option: ")
+        match companyOption:
+          case '1':
+            print("Listing companies...")
+          case '2':
+            print("Adding new company...")
+          case '3':
+            print("Updating company...")
+          case '4':
+            print("Deleting company...")
+          case '5':
+            print("Returning to Main Menu...")
+          case _:
+            print("Choose a valid option!")
+
       case '3':
         print("Closing Program.")
         running = False
+
       case _:
         print("Choose a valid option!")
 
