@@ -3,8 +3,8 @@ import textwrap
 import employees
 import database
 
-def main_menu():
-  print(textwrap.dedent("""\
+def print_main_menu():
+  print(textwrap.dedent("""
     Main Menu Options:
     
     \t1. Employee Section
@@ -12,8 +12,8 @@ def main_menu():
     \t3. Quit Program
   """))
 
-def employee_sub_menu():
-  print(textwrap.dedent("""\
+def print_employee_submenu():
+  print(textwrap.dedent("""
     Employee Menu Options:
     
     \t1. List All Employees
@@ -23,8 +23,8 @@ def employee_sub_menu():
     \t5. Return to Main Menu
   """))
 
-def company_sub_menu():
-  print(textwrap.dedent("""\
+def print_company_submenu():
+  print(textwrap.dedent("""
     Company Menu Options:
     
     \t1. List All Companies
@@ -40,58 +40,68 @@ def main():
     WELCOME to the CRM Tool
   """))
 
-  running = True
-  while running:
+  viewing_main_menu = True
+  while viewing_main_menu:
 
-    main_menu()
+    print_main_menu()
 
     mainOption = input("Chose an option: ")
     match mainOption:
-      
+
       case '1':
-        employee_sub_menu()
-        employeeOption = input("Choose a sub option: ")
-        match employeeOption:
-          case '1':
-            print("Listing employees...")
-          case '2':
-            print("Adding new employee...")
-          case '3':
-            print("Updating employee...")
-          case '4':
-            print("Deleting employee...")
-          case '5':
-            print("Returning to Main Menu...")
-          case _:
-            print("Choose a valid option!")
+
+        viewing_employee_submenu = True
+        while viewing_employee_submenu:
+        
+          print_employee_submenu()
+          employee_option = input("Choose a sub option: ")
+          match employee_option:
+            case '1':
+              print("\n\tListing employees...")
+            case '2':
+              print("\n\tAdding new employee...")
+            case '3':
+              print("\n\tUpdating employee...")
+            case '4':
+              print("\n\tDeleting employee...")
+            case '5':
+              print("\n\tReturning to Main Menu...")
+              viewing_employee_submenu = False
+            case _:
+              print("\n\tChoose a valid option!")
 
       case '2':
-        company_sub_menu()
-        companyOption = input("Choose a sub option: ")
-        match companyOption:
-          case '1':
-            print("Listing companies...")
-          case '2':
-            print("Adding new company...")
-          case '3':
-            print("Updating company...")
-          case '4':
-            print("Deleting company...")
-          case '5':
-            print("Returning to Main Menu...")
-          case _:
-            print("Choose a valid option!")
+
+        viewing_company_submenu = True
+        while viewing_company_submenu:
+
+          print_company_submenu()
+          company_option = input("Choose a sub option: ")
+          match company_option:
+            case '1':
+              print("\n\tListing companies...")
+            case '2':
+              print("\n\tAdding new company...")
+            case '3':
+              print("\n\tUpdating company...")
+            case '4':
+              print("\n\tDeleting company...")
+            case '5':
+              print("\n\tReturning to Main Menu...")
+              viewing_company_submenu = False
+            case _:
+              print("\n\tChoose a valid option!")
 
       case '3':
-        print("Closing Program.")
-        running = False
+        print("\n\tClosing Program.\n")
+        viewing_main_menu = False
 
       case _:
         print("Choose a valid option!")
 
 
     # print("No employees yet:")
-    print(employees.getAll())
+    # print(employees.getAll())
 
     # employees.insert('first_name', 'last_name', 'email', 'age')
     # print("Inserted 1 employee:\n", employees.getAll())
