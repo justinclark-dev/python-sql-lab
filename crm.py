@@ -34,6 +34,23 @@ def print_company_submenu():
     \t5. Return to Main Menu
   """))
 
+def input_employee_data():
+  input_first_name = input("First Name: ")
+  input_last_name = input("Last Name: ")
+  input_email = input("Email: ")
+  input_age = input("Age: ")
+  # input_company_id = input("Company: ")
+
+  employee_data = {
+    "first_name": input_first_name,
+    "last_name": input_last_name,
+    "email": input_email,
+    "age": input_age
+    # "company_id": input_company_id,
+  }
+
+  return employee_data
+
 def main():
 
   print(textwrap.dedent("""
@@ -58,8 +75,10 @@ def main():
           match employee_option:
             case '1':
               print("\n\tListing employees...")
+              print(employees.getAll())
             case '2':
               print("\n\tAdding new employee...")
+              print(employees.insert(input_employee_data()))
             case '3':
               print("\n\tUpdating employee...")
             case '4':
