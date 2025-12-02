@@ -1,22 +1,22 @@
 # crm.py
 
-import users
+import employees
 import database
 
 def main():
-  print("No users yet:")
-  print(users.getAll())
+  print("No employees yet:")
+  print(employees.getAll())
 
-  users.insert('Justin', 'Clark', 'justin@gmail.com', 44)
-  print("Inserted 1 user:\n", users.getAll())
+  employees.insert('Justin', 'Clark', 'justin@gmail.com', 44)
+  print("Inserted 1 employee:\n", employees.getAll())
 
-  newUser = users.getUser()
+  newEmployee = employees.getEmployee()
 
-  users.update(newUser, 45)
-  print("Updated 1 user:\n", users.getAll())
+  employees.update(newEmployee, 45)
+  print("Updated 1 employee:\n", employees.getAll())
 
-  users.delete(newUser)
-  print("Deleted 1 user:\n", users.getAll())
+  employees.delete(newEmployee)
+  print("Deleted 1 employee:\n", employees.getAll())
 
   database.close()
 
